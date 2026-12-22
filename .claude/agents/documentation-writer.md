@@ -90,7 +90,7 @@ Before writing any documentation, read the relevant source to ensure accuracy. D
 |---|---|
 | CDKTF stacks | [cdk-tf-infra-stacks](https://github.com/LogisticsPet/cdk-tf-infra-stacks): `stacks/`, `platforms/CorePlatform.ts` |
 | Platform tools | `gitops-seed` (private, needs GitHub access): `base/platform/{tool}/` |
-| AWS account bootstrap | [aws-account-bootstrap](https://github.com/LogisticsPet/aws-account-bootstrap) |
+| AWS account bootstrap | [core-bootstrap](https://github.com/LogisticsPet/core-bootstrap) |
 | Terraform modules | Their own repositories, linked from each module page |
 | CI/CD workflows | `.github/workflows/` in the repository being documented |
 
