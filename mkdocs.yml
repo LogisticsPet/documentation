@@ -40,6 +40,13 @@ nav:
           - VPC: infrastructure/terraform/vpc/index.md
   - ADRs:
       - Index: infrastructure/adr/index.md
+      - Foundation:
+          - "0001: Replace CDKTF with Crossplane": infrastructure/adr/0001-replace-cdktf-with-crossplane.md
+          - "0002: Seed core from a core-bootstrap repository": infrastructure/adr/0002-seed-core-from-core-bootstrap.md
+      - Networking & Security:
+          - "0003: Secrets from AWS Secrets Manager through External Secrets Operator": infrastructure/adr/0003-secrets-from-aws-secrets-manager-through-eso.md
+      - Multi-Platform:
+          - "0004: core is the control plane; platforms are one Platform resource": infrastructure/adr/0004-core-control-plane-and-platform-api.md
   - CI/CD:
       - Overview: ci-cd/index.md
       - CloudFormation Bootstrap: ci-cd/cloud-formation/index.md
