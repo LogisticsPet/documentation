@@ -36,6 +36,8 @@ nav:
           - CloudFlare DNS: infrastructure/terraform/cloudflare/index.md
           - AWS EKS: infrastructure/terraform/eks/index.md
           - VPC: infrastructure/terraform/vpc/index.md
+  - ADRs:
+      - Index: infrastructure/adr/index.md
   - CI/CD:
       - Overview: ci-cd/index.md
       - CloudFormation Bootstrap: ci-cd/cloud-formation/index.md
