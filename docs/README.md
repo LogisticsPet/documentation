@@ -2,16 +2,17 @@
 
 This documentation provides an overview of the system architecture, infrastructure components, and application architecture.
 
-## Cloud Providers <!-- {docsify-ignore} -->
+## Cloud Providers
 
-Supported providers:   
+Supported providers:
+
 - [x] AWS
 - [ ] Azure
 - [ ] GCP 
 
-## Main Documentation Modules <!-- {docsify-ignore} -->
+## Main Documentation Modules
 
-[//]: # (### System Architecture <!-- {docsify-ignore} -->)
+[//]: # (### System Architecture)
 
 [//]: # ()
 [//]: # (This section provides an overview of the system architecture.)
@@ -34,7 +35,7 @@ Supported providers:
 [//]: # ()
 [//]: # ([Click here for detailed documentation on System Architecture]&#40;./system-architecture/index.md&#41;)
 
-### Infrastructure Components <!-- {docsify-ignore} -->
+### Infrastructure Components
 
 This section provides an overview of the infrastructure components used to build and deploy our application.
 
@@ -43,7 +44,7 @@ This section provides an overview of the infrastructure components used to build
 
 [Click here for detailed documentation on Infrastructure Components](./infrastructure/index.md)
 
-[//]: # (### Application Architecture <!-- {docsify-ignore} -->)
+[//]: # (### Application Architecture)
 
 [//]: # ()
 [//]: # (This section provides insights into the architecture of our application, including its design patterns, components, and interactions.)
@@ -61,7 +62,7 @@ This section provides an overview of the infrastructure components used to build
 
 [//]: # (- **Integration**: Overview of integrations with other systems or services.)
 
-### CI/CD Setup<!-- {docsify-ignore} -->
+### CI/CD Setup
 
 This section provides insights into the configuration and maintenance of CI/CD pipelines.
 

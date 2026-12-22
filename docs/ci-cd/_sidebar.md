@@ -1,3 +1,0 @@
-- [Home](/)
-- [CI/CD](./index.md)
-- [Cloud Formation](./cloud-formation/index.md)

@@ -1,10 +1,10 @@
-# Packer templates <!-- {docsify-ignore} -->
+# Packer templates
 
-## Purpose  <!-- {docsify-ignore} -->
+## Purpose
 
 This document offers an insight into the Packer templates utilized in constructing the project's infrastructure. Packer templates encapsulate reusable machine image configurations, streamlining images building process in a uniform and effective manner.
 
-## Modules Overview <!-- {docsify-ignore} -->
+## Modules Overview
 
 - **[vault-init-image](./vault-init/index.md)**  
   Description: Packer template to build Docker image for initializing and unsealing Hashicorp Vault instances.    

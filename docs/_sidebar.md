@@ -1,3 +1,0 @@
-- [Home](/)
-- [Infrastructure Overview](infrastructure/index.md)
-- [CI/CD](./ci-cd/index.md)
