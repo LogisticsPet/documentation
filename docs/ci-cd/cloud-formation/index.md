@@ -1,4 +1,4 @@
 
 {%
-  include-markdown "https://raw.githubusercontent.com/LogisticsPet/aws-account-bootstrap/refs/heads/main/README.md"
+  include-markdown "https://raw.githubusercontent.com/LogisticsPet/core-bootstrap/refs/heads/main/README.md"
 %} 
