@@ -25,5 +25,4 @@ This document provides an overview of the Terraform modules used to build the in
 
 ## Interaction Overview
 
-To maintain the DRYness of the Terraform configuration, interactions between modules are abstracted using CDK TF.
-More details about Terragrunt stacks approach can be found [here.](../cdktf/index.md)
+The [CDKTF stacks](../cdktf/index.md) call these modules and pass outputs between them.

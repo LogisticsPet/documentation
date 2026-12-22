@@ -17,6 +17,8 @@ plugins:
   - include-markdown
 
 markdown_extensions:
+  - admonition
+  # The public site renders these with Material, Backstage with the Mermaid addon.
   - pymdownx.superfences:
       custom_fences:
         - name: mermaid
@@ -41,7 +43,7 @@ nav:
   - CI/CD:
       - Overview: ci-cd/index.md
       - CloudFormation Bootstrap: ci-cd/cloud-formation/index.md
-
-# Built and linkable, but left out of the navigation, as before.
-not_in_nav: |
-  /infrastructure/packer/
+  - Archive:
+      - Archived repositories: archive/index.md
+      - vault-init-image: archive/vault-init-image.md
+      - consul-kv-operator: archive/consul-kv-operator.md

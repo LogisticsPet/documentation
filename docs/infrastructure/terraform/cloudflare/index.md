@@ -1,3 +1,3 @@
 {%
-  include-markdown "https://raw.githubusercontent.com/MikalaiYatsyna/terraform-cloudflare-dns-records/master/README.md"
+  include-markdown "https://raw.githubusercontent.com/LogisticsPet/terraform-cloudflare-dns-records/master/README.md"
 %}

@@ -1,3 +1,3 @@
 {%
-  include-markdown "https://raw.githubusercontent.com/MikalaiYatsyna/terraform-aws-vpc/master/README.md"
+  include-markdown "https://raw.githubusercontent.com/LogisticsPet/terraform-aws-vpc/master/README.md"
 %}
