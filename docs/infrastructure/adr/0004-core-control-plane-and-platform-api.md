@@ -3,7 +3,7 @@
 - **Status:** Accepted
 - **Date:** 2026-12-22
 - **Deciders:** Platform/Infra team
-- **Scope:** `crossplane-abstractions`, `platform-gitops`
+- **Scope:** `platform-apis`, `platform-gitops`
 - **Related:** ADR-0001, ADR-0002, ADR-0003
 
 **Context.** Platforms are required on different clouds, from one API.
@@ -12,7 +12,7 @@
 
 | Topic | Decision |
 |---|---|
-| Project | `crossplane-abstractions`: XRDs, Compositions |
+| Project | `platform-apis`: XRDs, Compositions |
 | API | Namespaced `Platform`, `platform.logisticsonline.nl/v1alpha1`, no claims |
 | Fields | `provider` (`aws`/`azure`), `region`, `cidr` (private /16), `size` (small/medium/large); the first three immutable |
 | Providers | `crossplane-contrib`; Cloudflare from a community build (`wildbitca`) |

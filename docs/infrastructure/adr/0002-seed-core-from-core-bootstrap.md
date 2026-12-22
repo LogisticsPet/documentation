@@ -1,6 +1,6 @@
 # ADR-0002: Seed `core` from a `core-bootstrap` repository
 
-- **Status:** Accepted
+- **Status:** Accepted, partly superseded by [ADR-0005](0005-github-app-for-core-git-access.md) (Git access from `core`)
 - **Date:** 2026-12-22
 - **Deciders:** Platform/Infra team
 - **Scope:** `aws-account-bootstrap` (renamed `core-bootstrap`), `platform-gitops`

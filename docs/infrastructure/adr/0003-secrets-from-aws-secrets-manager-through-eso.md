@@ -1,9 +1,9 @@
 # ADR-0003: Secrets from AWS Secrets Manager through External Secrets Operator
 
-- **Status:** Accepted
+- **Status:** Accepted, partly superseded by [ADR-0005](0005-github-app-for-core-git-access.md) (Git access from `core`)
 - **Date:** 2026-12-22
 - **Deciders:** Platform/Infra team
-- **Scope:** `core-bootstrap`, `platform-gitops`, `crossplane-abstractions`, `idp`
+- **Scope:** `core-bootstrap`, `platform-gitops`, `platform-apis`, `idp`
 - **Related:** ADR-0002, ADR-0004
 
 **Context.** `core`, child platforms and Backstage need Git deploy keys, a Cloudflare token and other credentials. Passing them by hand or through CI variables leaves copies.
@@ -12,7 +12,7 @@
 
 | Secret name | Used for |
 |---|---|
-| `logistics/{flux,abstractions,children}/ssh-private-key`, `ssh-known-hosts` | Git access for Flux, `crossplane-abstractions`, child platforms |
+| `logistics/{flux,abstractions,children}/ssh-private-key`, `ssh-known-hosts` | Git access for Flux, `platform-apis`, child platforms |
 | `logistics/cloudflare/api-token` | DNS delegation, read in-cluster by Crossplane |
 | `logistics/idp/github-oauth`, `session-secret` | Backstage |
 | `logistics/platforms/<name>/*` | Child platform `<name>` |
