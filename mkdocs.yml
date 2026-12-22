@@ -45,6 +45,7 @@ nav:
           - "0002: Seed core from a core-bootstrap repository": infrastructure/adr/0002-seed-core-from-core-bootstrap.md
       - Networking & Security:
           - "0003: Secrets from AWS Secrets Manager through External Secrets Operator": infrastructure/adr/0003-secrets-from-aws-secrets-manager-through-eso.md
+          - "0005: GitHub App for Git access from core": infrastructure/adr/0005-github-app-for-core-git-access.md
       - Multi-Platform:
           - "0004: core is the control plane; platforms are one Platform resource": infrastructure/adr/0004-core-control-plane-and-platform-api.md
   - CI/CD:

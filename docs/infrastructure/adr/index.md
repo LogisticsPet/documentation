@@ -10,9 +10,10 @@ supersedes the old one rather than editing it in place.
 | ID | Title | Status | Category | Date |
 |---|---|---|---|---|
 | [0001](0001-replace-cdktf-with-crossplane.md) | Replace CDKTF with Crossplane | Accepted | Foundation | 2026-12-22 |
-| [0002](0002-seed-core-from-core-bootstrap.md) | Seed `core` from a `core-bootstrap` repository | Accepted | Foundation | 2026-12-22 |
-| [0003](0003-secrets-from-aws-secrets-manager-through-eso.md) | Secrets from AWS Secrets Manager through External Secrets Operator | Accepted | Networking & Security | 2026-12-22 |
+| [0002](0002-seed-core-from-core-bootstrap.md) | Seed `core` from a `core-bootstrap` repository | Accepted, partly superseded by 0005 | Foundation | 2026-12-22 |
+| [0003](0003-secrets-from-aws-secrets-manager-through-eso.md) | Secrets from AWS Secrets Manager through External Secrets Operator | Accepted, partly superseded by 0005 | Networking & Security | 2026-12-22 |
 | [0004](0004-core-control-plane-and-platform-api.md) | `core` is the control plane; platforms are one `Platform` resource | Accepted | Multi-Platform | 2026-12-22 |
+| [0005](0005-github-app-for-core-git-access.md) | GitHub App for Git access from `core` | Accepted | Networking & Security | 2026-12-22 |
 
 ## Writing a new ADR
 
