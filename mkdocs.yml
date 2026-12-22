@@ -1,0 +1,45 @@
+site_name: Logistics system documentation
+site_description: Logistics system documentation
+site_url: https://docs.logisticsonline.nl/
+repo_url: https://github.com/LogisticsPet/documentation
+edit_uri: edit/main/docs/
+
+theme:
+  name: material
+  features:
+    - content.code.copy
+    - navigation.top
+    - search.highlight
+
+plugins:
+  - search
+  # Pulls in READMEs that live in other repositories.
+  - include-markdown
+
+markdown_extensions:
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tasklist:
+      custom_checkbox: true
+
+nav:
+  - Home: README.md
+  - Infrastructure:
+      - Overview: infrastructure/index.md
+      - CDK TF: infrastructure/cdktf/index.md
+      - Terraform modules:
+          - Overview: infrastructure/terraform/index.md
+          - AWS Route 53: infrastructure/terraform/route53/index.md
+          - CloudFlare DNS: infrastructure/terraform/cloudflare/index.md
+          - AWS EKS: infrastructure/terraform/eks/index.md
+          - VPC: infrastructure/terraform/vpc/index.md
+  - CI/CD:
+      - Overview: ci-cd/index.md
+      - CloudFormation Bootstrap: ci-cd/cloud-formation/index.md
+
+# Built and linkable, but left out of the navigation, as before.
+not_in_nav: |
+  /infrastructure/packer/

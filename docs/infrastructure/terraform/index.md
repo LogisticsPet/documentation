@@ -1,10 +1,10 @@
-# Terraform Modules <!-- {docsify-ignore} -->
+# Terraform Modules
 
-## Purpose  <!-- {docsify-ignore} -->
+## Purpose
 
 This document provides an overview of the Terraform modules used to build the infrastructure for the project. Terraform modules encapsulate reusable infrastructure components, making it easier to manage, maintain, and scale infrastructure in a consistent and efficient manner. The purpose of this document is to provide a high-level understanding of the infrastructure components and their interactions, as well as to serve as a reference for the detailed configurations provided in separate documentation for each module.
 
-## Modules Overview <!-- {docsify-ignore} -->
+## Modules Overview
 
 - **[terraform-aws-vpc](./vpc/index.md)**  
   Description: Terraform configuration script to set up AWS VPC  
@@ -23,7 +23,7 @@ This document provides an overview of the Terraform modules used to build the in
   Link to source code: [GitHub](https://github.com/LogisticsPet/terraform-aws-eks)
 
 
-## Interaction Overview <!-- {docsify-ignore} -->
+## Interaction Overview
 
 To maintain the DRYness of the Terraform configuration, interactions between modules are abstracted using CDK TF.
 More details about Terragrunt stacks approach can be found [here.](../cdktf/index.md)

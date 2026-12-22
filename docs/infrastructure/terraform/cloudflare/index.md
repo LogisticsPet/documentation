@@ -1,1 +1,3 @@
-[docs](https://raw.githubusercontent.com/MikalaiYatsyna/terraform-cloudflare-dns-records/master/README.md ':include')
+{%
+  include-markdown "https://raw.githubusercontent.com/MikalaiYatsyna/terraform-cloudflare-dns-records/master/README.md"
+%}
