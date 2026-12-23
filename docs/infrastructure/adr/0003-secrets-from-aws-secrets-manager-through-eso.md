@@ -1,6 +1,6 @@
 # ADR-0003: Secrets from AWS Secrets Manager through External Secrets Operator
 
-- **Status:** Accepted, partly superseded by [ADR-0005](0005-github-app-for-core-git-access.md) (Git access from `core`)
+- **Status:** Accepted, partly superseded by [ADR-0005](0005-github-app-for-git-access.md) (Git access)
 - **Date:** 2026-12-22
 - **Deciders:** Platform/Infra team
 - **Scope:** `core-bootstrap`, `platform-gitops`, `platform-apis`, `idp`

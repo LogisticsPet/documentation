@@ -13,7 +13,7 @@ Markdown documentation built with MkDocs. It has its own git repository, `Logist
 mkdocs.yml            ← theme, navigation, plugins, Markdown extensions
 requirements.txt      ← Python packages for the build
 docs/                 ← all published content; CNAME holds the custom domain
-  infrastructure/     ← design pages, ADRs, CDKTF and Terraform modules
+  infrastructure/     ← platform architecture, ADRs, CDKTF and Terraform modules (being retired)
   ci-cd/
   archive/            ← archived repositories
 .claude/agents/       ← documentation-writer: page and style rules

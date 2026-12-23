@@ -19,7 +19,7 @@ Repositories that are archived on GitHub. They are read-only, no longer used and
 
 ## Cluster add-on modules
 
-Cluster add-ons are now manifests in gitops-seed, or built into EKS Auto Mode.
+Cluster add-ons are now manifests in platform-gitops, or built into EKS Auto Mode.
 
 | Repository | What it did | Archived |
 |---|---|---|

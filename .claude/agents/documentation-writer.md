@@ -27,9 +27,9 @@ documentation/
       adr/
         index.md                  ← ADR table, template and category groups
         NNNN-kebab-title.md
-      platform-design/
-      cdktf/index.md
-      terraform/{module}/index.md
+      platform/index.md           ← current architecture
+      cdktf/index.md              ← being retired
+      terraform/{module}/index.md ← being retired
     archive/                      ← archived repositories
     ci-cd/
       index.md
@@ -88,9 +88,10 @@ Before writing any documentation, read the relevant source to ensure accuracy. D
 
 | Topic | Where to look |
 |---|---|
-| CDKTF stacks | [cdk-tf-infra-stacks](https://github.com/LogisticsPet/cdk-tf-infra-stacks): `stacks/`, `platforms/CorePlatform.ts` |
-| Platform tools | `gitops-seed` (private, needs GitHub access): `base/platform/{tool}/` |
-| AWS account bootstrap | [core-bootstrap](https://github.com/LogisticsPet/core-bootstrap) |
+| Seed of `core`, secrets, create and destroy | [core-bootstrap](https://github.com/LogisticsPet/core-bootstrap) |
+| Platform tools, Flux tiers, `fleet/` | `platform-gitops` (private, needs GitHub access): `base/platform/{tool}/`, `platforms/core/` |
+| `Platform` API | `platform-apis` (private, needs GitHub access) |
+| CDKTF stacks (being retired) | [cdk-tf-infra-stacks](https://github.com/LogisticsPet/cdk-tf-infra-stacks): `stacks/`, `platforms/CorePlatform.ts` |
 | Terraform modules | Their own repositories, linked from each module page |
 | CI/CD workflows | `.github/workflows/` in the repository being documented |
 
