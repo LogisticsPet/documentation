@@ -1,5 +1,9 @@
 # Terraform Modules
 
+!!! warning "Being retired"
+    This is part of the old CDKTF setup, which [ADR-0001](../adr/0001-replace-cdktf-with-crossplane.md) replaces with Crossplane. It is kept
+    until the [new architecture](../platform/index.md) has been proven by live runs. Do not extend or deploy it.
+
 ## Purpose
 
 This document provides an overview of the Terraform modules used to build the infrastructure for the project. Terraform modules encapsulate reusable infrastructure components, making it easier to manage, maintain, and scale infrastructure in a consistent and efficient manner. The purpose of this document is to provide a high-level understanding of the infrastructure components and their interactions, as well as to serve as a reference for the detailed configurations provided in separate documentation for each module.

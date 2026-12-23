@@ -8,6 +8,6 @@ Infrastructure and CI/CD documentation for the Logistics system.
 
 ## Sections
 
-- [Infrastructure](infrastructure/index.md): CDKTF stacks and Terraform modules
+- [Infrastructure](infrastructure/index.md): platform architecture and decisions; the CDKTF stacks and Terraform modules being retired
 - [CI/CD](ci-cd/index.md): pipelines and AWS authentication
 - [Archive](archive/index.md): retired repositories
