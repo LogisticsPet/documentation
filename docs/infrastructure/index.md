@@ -1,11 +1,7 @@
 # Infrastructure
 
-The infrastructure is defined as code. It is moving from CDKTF to CloudFormation and Crossplane
-([ADR-0001](adr/0001-replace-cdktf-with-crossplane.md)).
-
-## New setup
-
-Implemented, not yet run live. See [Platform architecture](platform/index.md).
+The infrastructure is defined as code with CloudFormation, Flux and Crossplane
+([ADR-0001](adr/0001-replace-cdktf-with-crossplane.md)). See [Platform architecture](platform/index.md).
 
 | Layer | Tooling |
 |---|---|
@@ -13,6 +9,6 @@ Implemented, not yet run live. See [Platform architecture](platform/index.md).
 | Cloud resources | Crossplane |
 | Everything in the clusters | Flux and Kustomize |
 
-## Being retired
+`core` has been through one live create and destroy cycle; see [Status](platform/index.md#status).
 
-The old bootstrap layer: [CDKTF stacks](cdktf/index.md) calling [Terraform modules](terraform/index.md).
+The CDKTF stacks and Terraform modules used before are [archived](../archive/index.md#cdktf-modules).

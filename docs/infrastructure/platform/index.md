@@ -1,8 +1,7 @@
 # Platform architecture
 
-!!! note "Implemented, not yet run live"
-    This design is implemented and checked offline only. It has never run against AWS or a cluster,
-    so treat the behaviour described here as intended, not proven.
+!!! note "Run live once, not yet proven"
+    `core` ran live for the first time on 2026-12-23. See [Status](#status).
 
 A **platform** is a Kubernetes cluster. `core` is the control plane: it runs Crossplane and Flux and
 creates every other platform. The decisions behind this are in the [ADRs](../adr/index.md).
@@ -19,6 +18,12 @@ flowchart TD
     TOOLS --> CHILD["Child platforms"]
     SM["AWS Secrets Manager"] --> TOOLS
 ```
+
+## Status
+
+On 2026-12-23 **Core create** and **Core destroy** each succeeded once. Both needed manual intervention.
+The fixes were merged afterwards and have not yet been proven by an unattended second cycle. No child
+platform has been created. Treat behaviour not covered by that one cycle as intended, not proven.
 
 ## Repositories
 
@@ -37,6 +42,7 @@ Both are GitHub Actions workflows in `core-bootstrap`. `core` runs in `eu-centra
 
 **Core create** deploys the stack, installs Flux, publishes the stack outputs to the cluster, creates
 the Git credentials and points Flux at `platform-gitops`. Flux does the rest, in order.
+`core`'s nodes come from the built-in `general-purpose` node pool of EKS Auto Mode.
 
 | Flux Kustomization | Applies |
 |---|---|
@@ -48,9 +54,11 @@ the Git credentials and points Flux at `platform-gitops`. Flux does the rest, in
 | `platform-post` | What needs the zone ID: DNS policies and the certificate issuer |
 | `apps`, `fleet` | Workloads and child platforms |
 
-**Core destroy** refuses while a child platform exists. Otherwise it suspends Flux, removes
-workloads, load balancers and volumes, deletes what Crossplane created and then the stack, and checks
-for leftovers. The image repository and the secret entries are kept.
+**Core destroy** refuses while a child platform exists. Otherwise it suspends Flux, deletes
+the Prometheus operator's resources before uninstalling the Helm releases, removes workloads, load
+balancers and volumes, deletes what Crossplane created and then the stack, and checks for leftovers,
+including instances and volumes managed by Auto Mode. The image repository and the secret entries are
+kept.
 
 ## Secrets and Git access
 
@@ -82,6 +90,7 @@ and the community Loki chart).
 
 ## Known gaps
 
+- The data disk of the nodes hit its IOPS and throughput limits during **Core create**.
 - No log shipper or Loki datasource yet, and Prometheus has no persistent storage.
 - No egress network policies.
 - A change in `platform-apis` reaches every child platform at once.
