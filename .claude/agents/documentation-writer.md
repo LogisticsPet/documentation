@@ -28,8 +28,6 @@ documentation/
         index.md                  ← ADR table, template and category groups
         NNNN-kebab-title.md
       platform/index.md           ← current architecture
-      cdktf/index.md              ← being retired
-      terraform/{module}/index.md ← being retired
     archive/                      ← archived repositories
     ci-cd/
       index.md
@@ -52,7 +50,7 @@ Follow `.claude/skills/adr/SKILL.md`.
 
 ## Content style
 
-- Link between pages with relative paths to the `.md` file, such as `../cdktf/index.md`. No absolute URLs for internal links
+- Link between pages with relative paths to the `.md` file, such as `../platform/index.md`. No absolute URLs for internal links
 - Use tables for structured comparisons
 - Code blocks with correct language tags: `typescript`, `yaml`, `bash`, `hcl`
 - Diagrams are ` ```mermaid ` blocks. draw.io is not supported
@@ -91,8 +89,7 @@ Before writing any documentation, read the relevant source to ensure accuracy. D
 | Seed of `core`, secrets, create and destroy | [core-bootstrap](https://github.com/LogisticsPet/core-bootstrap) |
 | Platform tools, Flux tiers, `fleet/` | `platform-gitops` (private, needs GitHub access): `base/platform/{tool}/`, `platforms/core/` |
 | `Platform` API | `platform-apis` (private, needs GitHub access) |
-| CDKTF stacks (being retired) | [cdk-tf-infra-stacks](https://github.com/LogisticsPet/cdk-tf-infra-stacks): `stacks/`, `platforms/CorePlatform.ts` |
-| Terraform modules | Their own repositories, linked from each module page |
+| Archived CDKTF stacks and Terraform modules | `docs/archive/index.md`, which links to their repositories |
 | CI/CD workflows | `.github/workflows/` in the repository being documented |
 
 If a source can't be read, say so rather than guessing its content.

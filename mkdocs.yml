@@ -33,13 +33,6 @@ nav:
   - Infrastructure:
       - Overview: infrastructure/index.md
       - Platform architecture: infrastructure/platform/index.md
-      - CDK TF (being retired): infrastructure/cdktf/index.md
-      - Terraform modules (being retired):
-          - Overview: infrastructure/terraform/index.md
-          - AWS Route 53: infrastructure/terraform/route53/index.md
-          - CloudFlare DNS: infrastructure/terraform/cloudflare/index.md
-          - AWS EKS: infrastructure/terraform/eks/index.md
-          - VPC: infrastructure/terraform/vpc/index.md
   - ADRs:
       - Index: infrastructure/adr/index.md
       - Foundation:
@@ -58,3 +51,8 @@ nav:
       - Archived repositories: archive/index.md
       - vault-init-image: archive/vault-init-image.md
       - consul-kv-operator: archive/consul-kv-operator.md
+      - cdk-tf-infra-stacks: archive/cdk-tf-infra-stacks.md
+      - terraform-aws-vpc: archive/terraform-aws-vpc.md
+      - terraform-aws-eks: archive/terraform-aws-eks.md
+      - terraform-aws-route53: archive/terraform-aws-route53.md
+      - terraform-cloudflare-dns-records: archive/terraform-cloudflare-dns-records.md

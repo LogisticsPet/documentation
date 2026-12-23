@@ -43,4 +43,19 @@ Flux replaced Argo CD.
 
 | Repository | What it did | Archived |
 |---|---|---|
-| [terragrunt-stack](https://github.com/LogisticsPet/terragrunt-stack) | Terragrunt code for provisioning resources. Replaced by the [CDKTF stacks](../infrastructure/cdktf/index.md) | 2024-12-14 |
+| [terragrunt-stack](https://github.com/LogisticsPet/terragrunt-stack) | Terragrunt code for provisioning resources. Replaced by the [CDKTF stacks](cdk-tf-infra-stacks.md) | 2024-12-14 |
+| [cdk-tf-infra-stacks](cdk-tf-infra-stacks.md) | CDKTF stacks that provisioned the bootstrap layer of a platform by calling the modules below | 2026-12-23 |
+
+## CDKTF modules
+
+The [CDKTF stacks](cdk-tf-infra-stacks.md) called these modules and passed outputs between them. CloudFormation
+(core-bootstrap), Flux (platform-gitops) and Crossplane (platform-apis) replace the stacks and the modules
+([ADR-0001](../infrastructure/adr/0001-replace-cdktf-with-crossplane.md)). The Terraform state stack and the
+state buckets they used still exist in AWS.
+
+| Repository | What it did | Archived |
+|---|---|---|
+| [terraform-aws-vpc](terraform-aws-vpc.md) | AWS VPC | 2026-12-23 |
+| [terraform-aws-eks](terraform-aws-eks.md) | EKS cluster | 2026-12-23 |
+| [terraform-aws-route53](terraform-aws-route53.md) | Public Route 53 zone for a domain | 2026-12-23 |
+| [terraform-cloudflare-dns-records](terraform-cloudflare-dns-records.md) | Cloudflare DNS delegation | 2026-12-23 |
