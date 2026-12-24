@@ -14,23 +14,23 @@ flowchart TD
     FLUX -->|GitHub App| GITOPS["platform-gitops"]
     FLUX -->|GitHub App| APIS["platform-apis"]
     FLUX --> TOOLS["Crossplane, External Secrets,<br/>platform tools"]
-    TOOLS --> CLOUD["ECR, DNS zone, tool IAM, S3"]
+    TOOLS --> CLOUD["DNS zone, tool IAM, S3"]
     TOOLS --> CHILD["Child platforms"]
     SM["AWS Secrets Manager"] --> TOOLS
 ```
 
 ## Status
 
-On 2026-12-23 **Core create** and **Core destroy** each succeeded once. Both needed manual intervention.
-The fixes were merged afterwards and have not yet been proven by an unattended second cycle. No child
-platform has been created. Treat behaviour not covered by that one cycle as intended, not proven.
+On 2026-12-24 **Core create** and **Core destroy** each succeeded unattended, after a first cycle on 2026-12-23
+that needed manual intervention. No child platform has been created. Treat behaviour not covered by those
+cycles as intended, not proven.
 
 ## Repositories
 
 | Repository | Holds |
 |---|---|
 | [cloud-bootstrap](https://github.com/LogisticsPet/cloud-bootstrap) | GitHub OIDC role, secret entries, the `core` seed stack, and the create and destroy workflows. See [CloudFormation bootstrap](../../ci-cd/cloud-formation/index.md) |
-| `platform-gitops` (private) | What Flux keeps applying on `core`: tools and their IAM roles, ECR, DNS, the child platforms and what they reconcile |
+| `platform-gitops` (private) | What Flux keeps applying on `core`: tools and their IAM roles, DNS, the child platforms and what they reconcile |
 | `platform-apis` (private) | Crossplane definitions and Compositions of the `Platform` API |
 
 CloudFormation creates only what Flux and Crossplane cannot create for themselves. Crossplane never
@@ -50,14 +50,14 @@ the Git credentials and points Flux at `platform-gitops`. Flux does the rest, in
 | `platform-providers` | Crossplane providers, secret stores, settings of child platforms |
 | `platform` | Platform tools and their IAM roles |
 | `platform-apis-*` | The `Platform` API from `platform-apis` |
-| `core-ecr`, `core-dns` | The image repository and the DNS zone of `core` |
+| `core-dns` | The DNS zone of `core` |
 | `platform-post` | What needs the zone ID: DNS policies and the certificate issuer |
 | `apps`, `fleet` | Workloads and child platforms |
 
 **Core destroy** refuses while a child platform exists. Otherwise it suspends Flux, deletes
 the Prometheus operator's resources before uninstalling the Helm releases, removes workloads, load
 balancers and volumes, deletes what Crossplane created and then the stack, and checks for leftovers,
-including instances and volumes managed by Auto Mode. The image repository and the secret entries are
+including instances and volumes managed by Auto Mode. The secret entries are
 kept.
 
 If destroy cannot finish, see [Cleaning up a hung Core destroy](core-destroy.md).

@@ -18,7 +18,7 @@ repository or issue.
 | Cloudflare `NS` records | `platform`, in the `logisticsonline.nl` zone |
 | EC2 | EBS volumes, load balancers, target groups, security groups and network interfaces in the `core` VPC |
 
-The ECR repository `logistics` and the `logistics/*` secrets are kept on purpose. Leftover IAM policies and the
+The `logistics/*` secrets are kept on purpose. Leftover IAM policies and the
 zone also get in the way of the next **Core create**.
 
 ## Steps
@@ -125,7 +125,7 @@ aws ec2 describe-volumes --include-managed-resources --filters Name=tag:eks:eks-
 aws elbv2 describe-target-groups --query 'TargetGroups[].[TargetGroupName,VpcId]'
 ```
 
-Delete only what belongs to `core`, as listed in [What can be left behind](#what-can-be-left-behind). Keep ECR `logistics` and every
+Delete only what belongs to `core`, as listed in [What can be left behind](#what-can-be-left-behind). Keep every
 `logistics/*` secret.
 
 ### 5. Delete, in this order
