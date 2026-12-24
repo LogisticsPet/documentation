@@ -3,7 +3,7 @@
 - **Status:** Accepted, partly superseded by [ADR-0005](0005-github-app-for-git-access.md) (Git access)
 - **Date:** 2026-12-22
 - **Deciders:** Platform/Infra team
-- **Scope:** `core-bootstrap`, `platform-gitops`, `platform-apis`, `idp`
+- **Scope:** `cloud-bootstrap`, `platform-gitops`, `platform-apis`, `idp`
 - **Related:** ADR-0002, ADR-0004
 
 **Context.** `core`, child platforms and Backstage need Git deploy keys, a Cloudflare token and other credentials. Passing them by hand or through CI variables leaves copies.
@@ -17,7 +17,7 @@
 | `logistics/idp/github-oauth`, `session-secret` | Backstage |
 | `logistics/platforms/<name>/*` | Child platform `<name>` |
 
-- **Entries:** the `secrets` stack in `core-bootstrap` creates them, so destroying `core` never touches them. `Retain` on every entry, no values in the template. The `flux` entries already exist outside it.
+- **Entries:** the `secrets` stack in `cloud-bootstrap` creates them, so destroying `core` never touches them. `Retain` on every entry, no values in the template. The `flux` entries already exist outside it.
 - **On `core`:** EKS Pod Identity; `aws-secrets-manager` store for `flux-system` and `platforms`, `aws-secrets-manager-idp` (second role) for `idp`; namespaced `SecretStore`s off.
 - **On children:** a `ClusterSecretStore` limited to `logistics/platforms/<name>/*`; AWS uses Pod Identity, Azure federates the AKS issuer to an IAM role, with no stored keys.
 - **First boot:** see ADR-0002; the script creates the Git Secret and ESO later takes it over.

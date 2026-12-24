@@ -3,8 +3,8 @@
 - **Status:** Accepted
 - **Date:** 2026-12-23
 - **Deciders:** Platform/Infra team
-- **Scope:** `platform-gitops`, `platform-apis`, `core-bootstrap`, `idp`, `documentation`
-- **Related:** [ADR-0001](0001-replace-cdktf-with-crossplane.md), [ADR-0002](0002-seed-core-from-core-bootstrap.md), [ADR-0003](0003-secrets-from-aws-secrets-manager-through-eso.md), [ADR-0004](0004-core-control-plane-and-platform-api.md)
+- **Scope:** `platform-gitops`, `platform-apis`, `cloud-bootstrap`, `idp`, `documentation`
+- **Related:** [ADR-0001](0001-replace-cdktf-with-crossplane.md), [ADR-0002](0002-seed-core-from-cloud-bootstrap.md), [ADR-0003](0003-secrets-from-aws-secrets-manager-through-eso.md), [ADR-0004](0004-core-control-plane-and-platform-api.md)
 
 ## Context
 
@@ -60,7 +60,7 @@ The owner is code owner of every public repository (`CODEOWNERS`, committed thro
 
 Both rulesets cover the default branch only, which changes through pull requests alone. Other branches allow force pushes, so commits can be squashed locally and pushed again.
 
-The existing rulesets of `core-bootstrap` and `documentation` are imported, not created again. Classic branch protection is removed once a ruleset covers it.
+The existing rulesets of `cloud-bootstrap` and `documentation` are imported, not created again. Classic branch protection is removed once a ruleset covers it.
 
 ### Adopting what exists
 

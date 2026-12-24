@@ -86,7 +86,7 @@ Before writing any documentation, read the relevant source to ensure accuracy. D
 
 | Topic | Where to look |
 |---|---|
-| Seed of `core`, secrets, create and destroy | [core-bootstrap](https://github.com/LogisticsPet/core-bootstrap) |
+| Seed of `core`, secrets, create and destroy | [cloud-bootstrap](https://github.com/LogisticsPet/cloud-bootstrap) |
 | Platform tools, Flux tiers, `fleet/` | `platform-gitops` (private, needs GitHub access): `base/platform/{tool}/`, `platforms/core/` |
 | `Platform` API | `platform-apis` (private, needs GitHub access) |
 | Archived CDKTF stacks and Terraform modules | `docs/archive/index.md`, which links to their repositories |

@@ -3,8 +3,8 @@
 - **Status:** Accepted
 - **Date:** 2026-12-23
 - **Deciders:** Platform/Infra team
-- **Scope:** `core-bootstrap`, `platform-gitops`, `platform-apis`
-- **Related:** [ADR-0002](0002-seed-core-from-core-bootstrap.md), [ADR-0003](0003-secrets-from-aws-secrets-manager-through-eso.md) (replaces the deploy keys in both), [ADR-0004](0004-core-control-plane-and-platform-api.md)
+- **Scope:** `cloud-bootstrap`, `platform-gitops`, `platform-apis`
+- **Related:** [ADR-0002](0002-seed-core-from-cloud-bootstrap.md), [ADR-0003](0003-secrets-from-aws-secrets-manager-through-eso.md) (replaces the deploy keys in both), [ADR-0004](0004-core-control-plane-and-platform-api.md)
 
 ## Context
 

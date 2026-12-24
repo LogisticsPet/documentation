@@ -49,7 +49,7 @@ Flux replaced Argo CD.
 ## CDKTF modules
 
 The [CDKTF stacks](cdk-tf-infra-stacks.md) called these modules and passed outputs between them. CloudFormation
-(core-bootstrap), Flux (platform-gitops) and Crossplane (platform-apis) replace the stacks and the modules
+(cloud-bootstrap), Flux (platform-gitops) and Crossplane (platform-apis) replace the stacks and the modules
 ([ADR-0001](../infrastructure/adr/0001-replace-cdktf-with-crossplane.md)). The Terraform state stack and the
 state buckets they used still exist in AWS.
 

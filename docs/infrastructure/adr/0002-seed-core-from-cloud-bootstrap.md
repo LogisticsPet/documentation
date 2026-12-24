@@ -1,19 +1,19 @@
-# ADR-0002: Seed `core` from a `core-bootstrap` repository
+# ADR-0002: Seed `core` from a `cloud-bootstrap` repository
 
 - **Status:** Accepted, partly superseded by [ADR-0005](0005-github-app-for-git-access.md) (Git access)
 - **Date:** 2026-12-22
 - **Deciders:** Platform/Infra team
-- **Scope:** `aws-account-bootstrap` (renamed `core-bootstrap`), `platform-gitops`
+- **Scope:** `aws-account-bootstrap` (renamed `cloud-bootstrap`), `platform-gitops`
 - **Related:** ADR-0001
 
 **Context.** Something must create `core` before Crossplane exists. Create and destroy are GitHub Actions buttons; nothing runs on a laptop.
 
-**Decision.** `core-bootstrap` does the minimum: create the cluster, install Flux, and register `platform-gitops` with a deploy key from AWS Secrets Manager. Everything else is declared in `platform-gitops`.
+**Decision.** `cloud-bootstrap` does the minimum: create the cluster, install Flux, and register `platform-gitops` with a deploy key from AWS Secrets Manager. Everything else is declared in `platform-gitops`.
 
 | Repository | Holds | Deployed by |
 |---|---|---|
-| `core-bootstrap` | GitHub OIDC provider and role, secret entries | CloudFormation git sync on merge |
-| `core-bootstrap` | `core.yaml` (network, EKS Auto Mode, identities needed to start), create and destroy scripts | **Core create** / **Core destroy** |
+| `cloud-bootstrap` | GitHub OIDC provider and role, secret entries | CloudFormation git sync on merge |
+| `cloud-bootstrap` | `core.yaml` (network, EKS Auto Mode, identities needed to start), create and destroy scripts | **Core create** / **Core destroy** |
 | `platform-gitops` | Everything in the cluster and every other cloud resource, including ECR repositories, the Route53 zone and the Cloudflare delegation | Flux and Crossplane |
 
 **Create:** deploy the stack; install Flux; read `logistics/flux/ssh-private-key` and `ssh-known-hosts` into a Kubernetes Secret; publish the stack outputs as `platform-vars`; point Flux at `platform-gitops`. No checkout of `platform-gitops` is needed. External Secrets Operator, delivered by Flux, then takes over that Secret.
@@ -22,10 +22,10 @@
 
 - Crossplane never manages a resource that is in the stack.
 - ECR repositories are Crossplane resources without the `Delete` management policy, so destroying `core` keeps them and their images; the next create adopts them by name. The existing empty repository's CloudFormation stack is deleted first.
-- The deploy role is trusted only from `core-bootstrap` `main` and keeps scoped policies, including `SeedPolicy`; CDKTF-only policies are dropped once `core` is proven. ECR image pushes get their own role when needed, kept on destroy like the repositories.
+- The deploy role is trusted only from `cloud-bootstrap` `main` and keeps scoped policies, including `SeedPolicy`; CDKTF-only policies are dropped once `core` is proven. ECR image pushes get their own role when needed, kept on destroy like the repositories.
 - The Terraform state stacks are removed after CDKTF is deleted.
 
-**Current state** (nothing run): a seed, scripts and buttons exist on platform-gitops `feature/eso`, not merged. To match this decision they move to `core-bootstrap`, the Cloudflare script and the zone move to Crossplane, and the script stops applying files from `platform-gitops`. Also missing: EKS version pin and support policy, console access entry, status report and leftover check, `cfn-lint`. Monitoring has no `StorageClass`.
+**Current state** (nothing run): a seed, scripts and buttons exist on platform-gitops `feature/eso`, not merged. To match this decision they move to `cloud-bootstrap`, the Cloudflare script and the zone move to Crossplane, and the script stops applying files from `platform-gitops`. Also missing: EKS version pin and support policy, console access entry, status report and leftover check, `cfn-lint`. Monitoring has no `StorageClass`.
 
 **Consequences.**
 - Positive: a small bootstrap; DNS is declared like everything else; `platform-gitops` needs no AWS credentials in GitHub; one button removes the idle cost.

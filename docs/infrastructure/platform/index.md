@@ -8,7 +8,7 @@ creates every other platform. The decisions behind this are in the [ADRs](../adr
 
 ```mermaid
 flowchart TD
-    BUTTONS["core-bootstrap<br/>Core create / Core destroy"] --> SEED["CloudFormation stack<br/>network, EKS Auto Mode, bootstrap IAM"]
+    BUTTONS["cloud-bootstrap<br/>Core create / Core destroy"] --> SEED["CloudFormation stack<br/>network, EKS Auto Mode, bootstrap IAM"]
     BUTTONS --> FLUX["Flux on core"]
     SEED --> FLUX
     FLUX -->|GitHub App| GITOPS["platform-gitops"]
@@ -29,7 +29,7 @@ platform has been created. Treat behaviour not covered by that one cycle as inte
 
 | Repository | Holds |
 |---|---|
-| [core-bootstrap](https://github.com/LogisticsPet/core-bootstrap) | GitHub OIDC role, secret entries, the `core` seed stack, and the create and destroy workflows. See [CloudFormation bootstrap](../../ci-cd/cloud-formation/index.md) |
+| [cloud-bootstrap](https://github.com/LogisticsPet/cloud-bootstrap) | GitHub OIDC role, secret entries, the `core` seed stack, and the create and destroy workflows. See [CloudFormation bootstrap](../../ci-cd/cloud-formation/index.md) |
 | `platform-gitops` (private) | What Flux keeps applying on `core`: tools and their IAM roles, ECR, DNS, the child platforms and what they reconcile |
 | `platform-apis` (private) | Crossplane definitions and Compositions of the `Platform` API |
 
@@ -38,7 +38,7 @@ manages a resource of that stack.
 
 ## Creating and destroying `core`
 
-Both are GitHub Actions workflows in `core-bootstrap`. `core` runs in `eu-central-1`.
+Both are GitHub Actions workflows in `cloud-bootstrap`. `core` runs in `eu-central-1`.
 
 **Core create** deploys the stack, installs Flux, publishes the stack outputs to the cluster, creates
 the Git credentials and points Flux at `platform-gitops`. Flux does the rest, in order.
