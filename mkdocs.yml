@@ -33,6 +33,7 @@ nav:
   - Infrastructure:
       - Overview: infrastructure/index.md
       - Platform architecture: infrastructure/platform/index.md
+      - Cleaning up a hung Core destroy: infrastructure/platform/core-destroy.md
   - ADRs:
       - Index: infrastructure/adr/index.md
       - Foundation:

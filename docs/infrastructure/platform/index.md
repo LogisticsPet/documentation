@@ -60,6 +60,8 @@ balancers and volumes, deletes what Crossplane created and then the stack, and c
 including instances and volumes managed by Auto Mode. The image repository and the secret entries are
 kept.
 
+If destroy cannot finish, see [Cleaning up a hung Core destroy](core-destroy.md).
+
 ## Secrets and Git access
 
 [AWS Secrets Manager](../adr/0003-secrets-from-aws-secrets-manager-through-eso.md) is the only source
