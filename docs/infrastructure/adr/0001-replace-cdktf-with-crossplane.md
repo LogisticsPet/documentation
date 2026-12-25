@@ -1,6 +1,6 @@
 # ADR-0001: Replace CDKTF with Crossplane
 
-- **Status:** Accepted
+- **Status:** Accepted, partly superseded by [ADR-0007](0007-central-ecr-outside-core.md) (ECR)
 - **Date:** 2026-12-22
 - **Deciders:** Platform/Infra team
 - **Scope:** `cdk-tf-infra-stacks`, `terraform-aws-vpc`, `terraform-aws-eks`, `terraform-aws-route53`, `terraform-cloudflare-dns-records`
