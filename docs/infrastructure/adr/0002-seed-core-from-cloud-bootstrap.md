@@ -1,6 +1,6 @@
 # ADR-0002: Seed `core` from a `cloud-bootstrap` repository
 
-- **Status:** Accepted, partly superseded by [ADR-0005](0005-github-app-for-git-access.md) (Git access)
+- **Status:** Accepted, partly superseded by [ADR-0005](0005-github-app-for-git-access.md) (Git access) and [ADR-0007](0007-central-ecr-outside-core.md) (ECR)
 - **Date:** 2026-12-22
 - **Deciders:** Platform/Infra team
 - **Scope:** `aws-account-bootstrap` (renamed `cloud-bootstrap`), `platform-gitops`
