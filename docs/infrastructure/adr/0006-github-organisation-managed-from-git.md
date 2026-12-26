@@ -2,6 +2,7 @@
 
 - **Status:** Accepted
 - **Date:** 2026-12-23
+- **Updated:** 2026-12-26: **Core destroy** stays allowed, keeps everything in GitHub, and the next **Core create** adopts it
 - **Deciders:** Platform/Infra team
 - **Scope:** `platform-gitops`, `platform-apis`, `cloud-bootstrap`, `idp`, `documentation`
 - **Related:** [ADR-0001](0001-replace-cdktf-with-crossplane.md), [ADR-0002](0002-seed-core-from-cloud-bootstrap.md), [ADR-0003](0003-secrets-from-aws-secrets-manager-through-eso.md), [ADR-0004](0004-core-control-plane-and-platform-api.md)
@@ -17,7 +18,7 @@ The forces:
 - The organisation is on GitHub Free and no paid upgrade is planned. It has no organisation-wide rulesets, and private repositories get no rulesets, branch protection or CODEOWNERS enforcement.
 - The organisation has a single owner, who cannot approve their own pull requests.
 - As much as possible is done in code.
-- `core` is treated as permanent. It is not destroyed and rebuilt as part of normal work.
+- `core` is destroyed to stop its cost and created again. Neither may delete or duplicate anything in GitHub.
 
 Nothing described here is built.
 
@@ -79,11 +80,26 @@ Team grants are in place before the default repository permission is removed.
 
 The Flux `Kustomization` for `github/` sets `prune: true`, so removing a file is enough, and `deletionPolicy: Orphan`, so deleting the `Kustomization` itself does not delete anything.
 
-`destroy.sh` deletes all managed resources, which would delete every team. It must refuse to run while GitHub resources exist, as it already does for platforms. Destroying `core` then starts with setting those resources to a management policy without `Delete`.
+### Destroying `core`
 
-### Teams that already exist, and rebuilding `core`
+**Core destroy** is allowed while GitHub resources exist, and deletes nothing in GitHub. It deletes all managed resources, so after suspending Flux and before deleting anything it sets every GitHub managed resource to the management policy `Observe` only. It stops if it cannot, or if any of them can still delete.
 
-The provider identifies a team by its numeric ID, not by name. A team that already exists is imported by setting `crossplane.io/external-name` to that ID, once. A rebuilt `core` needs the same for every team, and for imported rulesets, before Flux applies `github/`. Memberships and grants need no ID, because creating them also updates them.
+While `core` runs, the table above applies: removing a team, member or grant from Git removes it in GitHub.
+
+### Creating `core` again
+
+**Core create** adopts what exists in GitHub:
+
+| Resource | Adopted how |
+|---|---|
+| Repository and its settings, organisation membership | By name |
+| Team membership and grant, Actions permissions | Creating one that exists sets the same value |
+| Organisation settings | The `Workspace` imports them |
+| Team, ruleset | By numeric ID: from Git where it is declared, otherwise looked up by name |
+
+The lookup is a step of **Core create**. It sets `crossplane.io/external-name` on each team and ruleset that has none and already exists in GitHub, using a read-only token of the management App. New ones are left for the provider to create.
+
+This relies on GitHub refusing a second team or ruleset with the same name, because the providers try to create before the lookup has run. That is not checked. If GitHub accepts a duplicate, the lookup has to run before the providers reconcile.
 
 ### Credentials and other apps
 
@@ -117,8 +133,8 @@ Cluster access for teams (IAM roles and EKS access entries) is a separate, later
 
 ### Order
 
-1. `core` is created and proven. GitHub resources are added only after the last planned destroy.
-2. The GitHub App, providers, `GitHubRepository` API and `destroy.sh` guard.
+1. `core` is created and proven.
+2. The GitHub App, providers, `GitHubRepository` API, and the GitHub steps of **Core destroy** and **Core create**.
 3. Import with `Observe` only.
 4. Teams and grants.
 5. Baseline: one repository first, then the rest, then organisation settings.
@@ -135,19 +151,20 @@ Cluster access for teams (IAM roles and EKS access entries) is a separate, later
 - Anyone who becomes an organisation owner gets the bypass too.
 - Whoever controls `core` or `platform-gitops` controls the organisation, including its own rulesets.
 - Removing or renaming a team file deletes a real team and the access it gives. A rename is a delete and a create.
-- Changes wait while `core` is down, and rebuilding it needs manual ID steps.
+- Changes wait while `core` is down, and nothing corrects manual changes then.
+- A team, member or grant removed from Git while `core` is down stays in GitHub, with its access, until removed by hand.
+- Both Core workflows carry their own GitHub steps.
 - `provider-terraform` brings Terraform and its state back for one resource, which ADR-0001 set out to replace.
 - Adding a member who is not in the organisation invites them to it, so the review of that change matters.
 - Private repositories stay unprotected.
 
-**Neutral:** `core` runs all the time, and its cost with it.
+**Neutral:** `core` does not have to run all the time.
 
 ## Revisit triggers
 
 - A second person joins: add them as a reviewer and remove the bypass.
 - The organisation moves to a paid plan: organisation-wide rulesets replace the per-repository ones.
 - `provider-upjet-github` gains organisation settings: drop `provider-terraform`.
-- `core` is destroyed and rebuilt regularly.
 
 ## Alternatives considered
 
@@ -163,5 +180,6 @@ Cluster access for teams (IAM roles and EKS access entries) is a separate, later
 | Plain resources per repository | Each new repository could miss its ruleset |
 | An own `Team` API with a composition | More to build and test for a shorter file that Backstage writes anyway |
 | Never give team resources `Delete` | Removing a member or grant in Git would leave the access in GitHub |
-| Backstage creates a team first and writes its ID to Git | Only needed to adopt teams after a rebuild; leaves an empty team when the pull request is rejected |
+| Backstage creates a team first and writes its ID to Git | The lookup already adopts teams after a rebuild; leaves an empty team when the pull request is rejected |
+| Refuse **Core destroy** while GitHub resources exist | `core` could not be destroyed to stop its cost |
 | Role teams mapped to Backstage RBAC | Does not say who owns which repository |
